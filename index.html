@@ -1,0 +1,204 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#5b3fa8"><title>Uma Tailoring Bill</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Layout: one phone column — customer, items, money, then a stitched-edge bill slip and one big share button */
+:root{
+  --bg:#f3f1f7; --card:#ffffff; --ink:#1f1a33; --muted:#6b6580;
+  --line:#ddd8e8; --accent:#5b3fa8; --accent-ink:#ffffff; --thread:#d9572b;
+  --wa:#1f8f4e; --wa-ink:#ffffff; --slip:#fffdf6; --slip-ink:#1f1a33; --slip-muted:#6b6580; --slip-line:#e4dfd2;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#15121f; --card:#211c30; --ink:#efeaf9; --muted:#a69fbb;
+  --line:#39324d; --accent:#a58cf0; --accent-ink:#15121f; --thread:#f08a5d;
+  --wa:#3cc479; --wa-ink:#0d1f14; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15121f; --card:#211c30; --ink:#efeaf9; --muted:#a69fbb;
+  --line:#39324d; --accent:#a58cf0; --accent-ink:#15121f; --thread:#f08a5d;
+  --wa:#3cc479; --wa-ink:#0d1f14; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+main{max-width:520px;margin:0 auto;display:grid;gap:16px}
+h1{font-family:var(--display);font-weight:800;font-size:1.7rem;margin:0}
+.sub{color:var(--muted);margin:2px 0 0}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px}
+h2{font-family:var(--display);font-weight:600;font-size:1.1rem;margin:0}
+label{display:grid;gap:4px;font-weight:700;font-size:.95rem}
+input{font:inherit;font-size:1.05rem;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.95rem;padding:9px 12px;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.chip.cust{border-color:var(--line);color:var(--ink)}
+.items{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:1fr 60px 84px 36px;gap:6px;align-items:end}
+.item label{font-size:.8rem;font-weight:400;color:var(--muted)}
+.del{font:inherit;height:46px;border:none;background:transparent;color:var(--thread);font-size:1.4rem;cursor:pointer}
+.add{font:inherit;padding:11px;border:1.5px dashed var(--accent);border-radius:10px;background:transparent;color:var(--accent);font-weight:700;cursor:pointer}
+.hint{font-size:.85rem;color:var(--muted);margin:0}
+.slip{background:var(--slip);color:var(--slip-ink);border-radius:6px;padding:20px 18px;border:2px dashed var(--thread);font-variant-numeric:tabular-nums}
+.slip .shop{font-family:var(--display);font-weight:800;font-size:1.4rem;text-align:center;margin:0}
+.slip .tl{text-align:center;color:var(--slip-muted);margin:0 0 10px;font-size:.9rem}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.95rem;border-top:1px solid var(--slip-line);border-bottom:1px solid var(--slip-line);padding:8px 0;margin:0}
+.meta dt{color:var(--slip-muted)} .meta dd{margin:0;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.95rem}
+th{text-align:left;color:var(--slip-muted);font-weight:400;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;padding:4px 0}
+td{padding:5px 0;border-bottom:1px dotted var(--slip-line)}
+.r{text-align:right}
+.tot td{border:none;padding-top:8px}
+.grand td{font-family:var(--display);font-weight:800;font-size:1.25rem;color:#5b3fa8}
+.thanks{text-align:center;margin:12px 0 0;color:var(--slip-muted);font-size:.9rem}
+.actions{display:grid;gap:10px}
+.btn{font:inherit;font-weight:700;font-size:1.15rem;padding:16px;border-radius:12px;border:none;cursor:pointer;text-align:center;text-decoration:none;display:block}
+.wa{background:var(--wa);color:var(--wa-ink)}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-size:1rem;padding:12px}
+.toast{text-align:center;font-weight:700;min-height:1.4em;margin:0;color:var(--wa)}
+#imgBox{display:grid;gap:8px}
+#imgBox img{width:100%;border-radius:8px;border:1px solid var(--line)}
+</style></head><body>
+
+<main>
+  <header>
+    <h1>Uma Tailoring</h1>
+    <p class="sub">Peru → item tap → share. Date, time auto ah varum.</p>
+  </header>
+
+  <section>
+    <h2>Customer peru</h2>
+    <div class="chips" id="custChips"></div>
+    <input id="cname" placeholder="Eg: Kavitha" aria-label="Customer peru">
+  </section>
+
+  <section>
+    <h2>Enna thaichanga?</h2>
+    <p class="hint">Tap panna bill-la serum. Rate oru thadavai type panna, adutha thadavai auto ah varum.</p>
+    <div class="chips" id="chips"></div>
+    <div class="items" id="items"></div>
+    <button class="add" id="addBlank" type="button">+ Vera item</button>
+  </section>
+
+  <section>
+    <h2>Panam</h2>
+    <label>Advance vanginathu ₹ <input id="adv" type="number" inputmode="numeric" placeholder="0"></label>
+  </section>
+
+  <div class="slip" id="slip"></div>
+
+  <div class="actions">
+    <button class="btn wa" id="shareImg" type="button">Bill image ah share pannu</button>
+    <p class="toast" id="toast" role="status"></p>
+    <div id="imgBox" hidden>
+      <p class="hint">Indha image-a long press panni Share / Save pannunga, illana screenshot edunga.</p>
+      <img id="billImg" alt="Bill image">
+    </div>
+    <a class="btn ghost" id="waText" href="#" target="_blank" rel="noopener">WhatsApp-la text ah anuppu</a>
+    <button class="btn ghost" id="newBill" type="button">Puthu bill</button>
+  </div>
+</main>
+
+<script>
+const SHOP="Uma Tailoring", TAILOR="Tailor: Mala";
+const PRESETS=["Lining blouse","Plain blouse","Lining material","Kurti / top alteration","Saree ooram stitching","Saree falls","Design blouse","Aari work blouse"];
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const load=(k,d)=>{try{return JSON.parse(store.get(k))??d}catch(e){return d}};
+let rates=load("ut_rates",{}), custs=load("ut_custs",[]), billNo=+store.get("ut_billno")||1, items=[];
+const rs=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const two=n=>String(n).padStart(2,"0");
+function stamp(d=new Date()){let h=d.getHours(),ap=h>=12?"PM":"AM";h=h%12||12;return{date:`${two(d.getDate())}/${two(d.getMonth()+1)}/${d.getFullYear()}`,time:`${h}:${two(d.getMinutes())} ${ap}`}}
+const fmtD=v=>{if(!v)return"";const[y,m,d]=v.split("-");return`${d}/${m}/${y}`};
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+
+function drawChips(){const b=$("chips");b.innerHTML="";PRESETS.forEach(n=>{const c=document.createElement("button");c.type="button";c.className="chip";c.textContent=n+(rates[n]?" · ₹"+rates[n]:"");c.onclick=()=>{items.push({n,q:1,p:rates[n]||0});drawItems()};b.append(c)})}
+function drawCusts(){const b=$("custChips");b.innerHTML="";custs.forEach(n=>{const c=document.createElement("button");c.type="button";c.className="chip cust";c.textContent=n;c.onclick=()=>{$("cname").value=n;render()};b.append(c)})}
+function saveCust(){const n=$("cname").value.trim();if(!n)return;custs=[n,...custs.filter(c=>c.toLowerCase()!==n.toLowerCase())].slice(0,40);store.set("ut_custs",JSON.stringify(custs));drawCusts()}
+function saveRate(n,p){if(!n||!p)return;rates[n]=p;store.set("ut_rates",JSON.stringify(rates));drawChips()}
+
+function drawItems(){
+  const box=$("items");box.innerHTML="";
+  items.forEach((it,i)=>{
+    const d=document.createElement("div");d.className="item";
+    d.innerHTML=`<label>Item<input id="n${i}" value="${esc(it.n)}"></label><label>Qty<input id="q${i}" type="number" inputmode="numeric" value="${it.q}"></label><label>Rate ₹<input id="p${i}" type="number" inputmode="numeric" value="${it.p||""}" placeholder="0"></label><button class="del" type="button" aria-label="Remove">×</button>`;
+    d.querySelector("#n"+i).oninput=e=>{it.n=e.target.value;render()};
+    d.querySelector("#q"+i).oninput=e=>{it.q=+e.target.value||0;render()};
+    const p=d.querySelector("#p"+i);p.oninput=e=>{it.p=+e.target.value||0;render()};p.onchange=()=>saveRate(it.n,it.p);
+    d.querySelector(".del").onclick=()=>{items.splice(i,1);drawItems()};
+    box.append(d);
+  });
+  render();
+}
+function calc(){const sub=items.reduce((s,it)=>s+it.q*it.p,0),adv=+$("adv").value||0,total=sub;return{adv,total,bal:Math.max(total-adv,0)}}
+
+function render(){
+  const c=calc(),s=stamp();
+  $("slip").innerHTML=`
+    <p class="shop">${SHOP}</p><p class="tl">${TAILOR}</p>
+    <dl class="meta"><dt>Bill no.</dt><dd>${billNo}</dd><dt>Customer</dt><dd>${esc($("cname").value||"-")}</dd><dt>Date</dt><dd>${s.date} · ${s.time}</dd></dl>
+    <table><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Amount</th></tr></thead><tbody>
+    ${items.length?items.map(it=>`<tr><td>${esc(it.n)}</td><td class="r">${it.q}</td><td class="r">${rs(it.q*it.p)}</td></tr>`).join(""):`<tr><td colspan="3" style="color:var(--slip-muted)">Mela item tap pannunga</td></tr>`}
+    <tr class="tot grand"><td colspan="2">Total</td><td class="r">${rs(c.total)}</td></tr>
+    ${c.adv?`<tr class="tot"><td colspan="2">Advance</td><td class="r">${rs(c.adv)}</td></tr><tr class="tot grand"><td colspan="2">Balance</td><td class="r">${rs(c.bal)}</td></tr>`:""}
+    </tbody></table><p class="thanks">Nandri! Meendum varuga</p>`;
+  $("waText").href="https://wa.me/?text="+encodeURIComponent(billText());
+}
+function billText(){
+  const c=calc(),s=stamp();let t=`*${SHOP}*\n${TAILOR}\nBill no: ${billNo}\nCustomer: ${$("cname").value||"-"}\nDate: ${s.date} ${s.time}\n`;
+  t+="------------------\n";items.forEach(it=>t+=`${it.n} x${it.q} = ${rs(it.q*it.p)}\n`);t+="------------------\n";
+t+=`*Total: ${rs(c.total)}*\n`;if(c.adv)t+=`Advance: ${rs(c.adv)}\n*Balance: ${rs(c.bal)}*\n`;
+  return t+"\nNandri! 🙏";
+}
+
+/* Bill image on canvas (always light paper, so it looks same on every phone) */
+async function makeImage(){
+  try{await document.fonts.ready}catch(e){}
+  const c=calc(),s=stamp(),W=720,P=48,F1='"Bricolage Grotesque",system-ui,sans-serif',F2='"Atkinson Hyperlegible",system-ui,sans-serif';
+  const rows=[["Bill no.",String(billNo)],["Customer",$("cname").value||"-"],["Date",s.date+"  "+s.time]];
+  const tot=[];tot.push(["Total",rs(c.total),1]);if(c.adv){tot.push(["Advance",rs(c.adv),0]);tot.push(["Balance",rs(c.bal),1])}
+  const H=P+130+rows.length*38+30+44+items.length*46+20+tot.length*48+90;
+  const cv=document.createElement("canvas"),k=2;cv.width=W*k;cv.height=H*k;const g=cv.getContext("2d");g.scale(k,k);
+  g.fillStyle="#fffdf6";g.fillRect(0,0,W,H);
+  g.strokeStyle="#d9572b";g.lineWidth=3;g.setLineDash([12,8]);g.strokeRect(14,14,W-28,H-28);g.setLineDash([]);
+  g.textAlign="center";g.fillStyle="#1f1a33";g.font=`800 44px ${F1}`;g.fillText(SHOP,W/2,P+44);
+  g.fillStyle="#6b6580";g.font=`400 22px ${F2}`;g.fillText(TAILOR,W/2,P+80);
+  let y=P+112;const hr=()=>{g.strokeStyle="#e4dfd2";g.lineWidth=1.5;g.beginPath();g.moveTo(P,y);g.lineTo(W-P,y);g.stroke()};
+  hr();y+=38;g.textAlign="left";
+  rows.forEach(([a,b])=>{g.fillStyle="#6b6580";g.font=`400 22px ${F2}`;g.fillText(a,P,y);g.fillStyle="#1f1a33";g.font=`700 22px ${F2}`;g.fillText(b,P+150,y);y+=38});
+  y-=14;hr();y+=40;
+  g.fillStyle="#6b6580";g.font=`400 18px ${F2}`;g.fillText("ITEM",P,y);g.textAlign="right";g.fillText("QTY",W-P-170,y);g.fillText("AMOUNT",W-P,y);y+=14;
+  items.forEach(it=>{y+=32;g.fillStyle="#1f1a33";g.font=`400 24px ${F2}`;g.textAlign="left";let n=it.n||"-";while(g.measureText(n).width>380&&n.length>3)n=n.slice(0,-2);g.fillText(n,P,y);g.textAlign="right";g.fillText(String(it.q),W-P-170,y);g.fillText(rs(it.q*it.p),W-P,y);y+=14;g.strokeStyle="#e4dfd2";g.setLineDash([3,4]);g.beginPath();g.moveTo(P,y);g.lineTo(W-P,y);g.stroke();g.setLineDash([])});
+  y+=20;
+  tot.forEach(([a,b,big])=>{y+=40;g.fillStyle=big?"#5b3fa8":"#1f1a33";g.font=big?`800 32px ${F1}`:`400 24px ${F2}`;g.textAlign="left";g.fillText(a,P,y);g.textAlign="right";g.fillText(b,W-P,y);y+=8});
+  g.textAlign="center";g.fillStyle="#6b6580";g.font=`400 22px ${F2}`;g.fillText("Nandri! Meendum varuga",W/2,H-48);
+  return new Promise(r=>cv.toBlob(r,"image/png"));
+}
+
+const toast=(m,ok=true)=>{$("toast").textContent=m;$("toast").style.color=ok?"var(--wa)":"var(--thread)"};
+$("shareImg").onclick=async()=>{
+  if(!items.length){toast("Mudhalla oru item tap pannunga",false);return}
+  saveCust();
+  const blob=await makeImage();
+  const name=`Uma-Tailoring-Bill-${billNo}.png`;
+  const file=new File([blob],name,{type:"image/png"});
+  const url=URL.createObjectURL(blob);$("billImg").src=url;$("imgBox").hidden=false;
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:"Uma Tailoring Bill"});toast("Share aachu!");return}
+    catch(e){if(e.name==="AbortError"){toast("Cancel aachu. Thirumba press pannalam",false);return}}
+  }
+  const a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+  toast("Image phone-la save aachu. WhatsApp-la attach pannunga");
+};
+function nextNo(){billNo++;store.set("ut_billno",String(billNo))}
+$("waText").addEventListener("click",saveCust);
+$("newBill").onclick=()=>{if(items.length)nextNo();["cname","adv"].forEach(k=>$(k).value="");items=[];$("imgBox").hidden=true;toast("");drawItems()};
+["cname","adv"].forEach(k=>$(k).addEventListener("input",render));
+$("addBlank").onclick=()=>{items.push({n:"",q:1,p:0});drawItems()};
+setInterval(render,30000);
+
+drawChips();drawCusts();
+items=[{n:"Lining blouse",q:1,p:rates["Lining blouse"]||0}];
+drawItems();
+</script>
+</body></html>
